@@ -1,0 +1,12 @@
+<template>
+    <template if:true={isLoading}>
+        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+    </template>
+
+    <template if:false={isLoading}>
+        <lightning-flow
+            flow-api-name={flowApiName}
+            onstatuschange={handleStatusChange}>
+        </lightning-flow>
+    </template>
+</template>
