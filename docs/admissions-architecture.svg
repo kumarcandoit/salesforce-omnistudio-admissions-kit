@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="570" viewBox="0 0 1000 570" role="img" aria-labelledby="title desc">
+<title id="title">Admissions kit architecture</title><desc id="desc">Form caller needs wiring to Apex publisher, event subscriber creates pending submission. PDF utility is separate.</desc>
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#aab7c5"/></marker></defs>
+<rect width="1000" height="570" rx="16" fill="#0d1117"/>
+<g font-family="Arial,sans-serif" text-anchor="middle" fill="#f0f6fc">
+<text x="500" y="42" font-size="24" font-weight="700">Event-driven admissions intake</text>
+<text x="500" y="69" font-size="15" fill="#aab7c5">Salesforce reference implementation</text>
+<g stroke="#64748b" fill="#182230"><rect x="35" y="100" width="270" height="90" rx="10"/><rect x="365" y="100" width="270" height="90" rx="10"/><rect x="695" y="100" width="270" height="90" rx="10"/></g>
+<text x="170" y="128" font-size="18" font-weight="bold">Form experience</text><text x="170" y="151" font-size="14">Screen Flow / OmniScript</text><text x="170" y="173" font-size="13" fill="#aab7c5">LWC hosts Screen Flow</text>
+<text x="500" y="128" font-size="17" font-weight="bold">Apex event publisher</text><text x="500" y="151" font-size="14">Serialize JSON payload</text><text x="500" y="173" font-size="13" fill="#aab7c5">EventBus.publish</text>
+<text x="830" y="128" font-size="18" font-weight="bold">Platform Event</text><text x="830" y="151" font-size="14">Form_Submission__e</text><text x="830" y="173" font-size="13" fill="#aab7c5">Publish After Commit</text>
+<g fill="none" stroke="#aab7c5" stroke-width="2" marker-end="url(#a)"><path d="M305 145H365" stroke-dasharray="6 5"/><path d="M635 145H695"/><path d="M830 190V245"/><path d="M695 290H635"/><path d="M365 290H305" stroke-dasharray="6 5"/></g>
+<text x="335" y="212" font-size="12" fill="#aab7c5">Caller wiring required</text>
+<rect x="695" y="245" width="270" height="90" rx="10" fill="#182230" stroke="#64748b"/><text x="830" y="274" font-size="18" font-weight="bold">Apex subscriber</text><text x="830" y="297" font-size="14">FormSubmissionTrigger</text><text x="830" y="319" font-size="13" fill="#aab7c5">Bulk insert</text>
+<rect x="365" y="245" width="270" height="90" rx="10" fill="#243324" stroke="#d2ff4d"/><text x="500" y="274" font-size="17" font-weight="bold">Reference_Submission__c</text><text x="500" y="297" font-size="14">Persisted payload</text><text x="500" y="319" font-size="13" fill="#d2ff4d">Status: Pending</text>
+<rect x="35" y="245" width="270" height="90" rx="10" fill="#182230" stroke="#64748b" stroke-dasharray="6 5"/><text x="170" y="274" font-size="17" font-weight="bold">Application processing</text><text x="170" y="297" font-size="14">IndividualApplication mapping</text><text x="170" y="319" font-size="13" fill="#aab7c5">Not included</text>
+<path d="M35 364H965" stroke="#46515f"/><text x="500" y="391" font-size="17" font-weight="bold">Independent PDF utility — not wired to intake</text>
+<rect x="160" y="410" width="290" height="80" rx="10" fill="#182230" stroke="#64748b"/><rect x="550" y="410" width="290" height="80" rx="10" fill="#182230" stroke="#64748b"/><text x="305" y="440" font-size="18" font-weight="bold">BlobToPdfUtility</text><text x="305" y="465" font-size="14">HTML → Blob.toPdf()</text><text x="695" y="440" font-size="18" font-weight="bold">ContentVersion</text><text x="695" y="465" font-size="14">File linked to supplied record</text><path d="M450 450H550" stroke="#aab7c5" stroke-width="2" marker-end="url(#a)"/>
+<text x="500" y="526" font-size="14" fill="#aab7c5">Solid arrows: implemented operations · Dashed arrows: integration or extension required</text><text x="500" y="549" font-size="13" fill="#aab7c5">Sandbox reference only — authorization and input validation required before public use</text>
+</g></svg>
